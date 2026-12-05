@@ -31,7 +31,7 @@ const app = express();
 
 const configuredOrigins = (process.env.CORS_ORIGIN || process.env.CLIENT_URL || "")
   .split(",")
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
 const defaultDevOrigins = [
