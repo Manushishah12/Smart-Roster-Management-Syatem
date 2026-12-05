@@ -286,7 +286,7 @@ The application is accessible using the following demo administrator credentials
 
 Application URL: https://smart-roster-management-syatem.vercel.app
 
-Email: Manushishah90@gmail.com
+Email: test@gmail.com
 
 Password: Mpstme@2023
 
