@@ -118,10 +118,12 @@ function App() {
       setToken(newToken);
       setPassword("");
     } catch (error) {
-      setLoginError(
-        error.response?.data?.message ||
-          "Unable to log in. Check your details."
-      );
+      const serverMessage = error.response?.data?.message;
+      const networkHint = !error.response
+        ? `Unable to reach API at ${API}. Verify VITE_API_URL, ensure the backend is running, and check CORS_ORIGIN allows ${window.location.origin}.`
+        : `Login failed (HTTP ${error.response.status}).`;
+
+      setLoginError(serverMessage || networkHint);
     } finally {
       setLoading(false);
     }
