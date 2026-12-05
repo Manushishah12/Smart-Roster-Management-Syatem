@@ -280,3 +280,14 @@ At 2x scale (~60–70 employees, ~20 brands, ~2,000 entries/month), MongoDB quer
 1. **True Automated Swap & Multi-Day Lookahead Solver**: Currently, if Employee A has only 1 backup who is already assigned elsewhere on that day, a 2-step swap (moving the backup's shift to a third employee) requires manual editing. Adding a 2-opt swap / CP-SAT pass would resolve cascading conflicts automatically.
 2. **Audit Log & Diff View Between Versions**: Tracking who changed each `RosterEntry` (with before/after diffs between `v1` and `v2`) improves operational accountability.
 3. **Employee Self-Service Portal & Notifications**: Allowing employees to view their individual roster and submit leave requests directly, with email/Slack alerts when a published roster revision changes their shifts.
+### 15. Demo Access (Evaluator Login)
+
+The application is accessible using the following demo administrator credentials:
+
+Application URL: https://smart-roster-management-syatem.vercel.app
+
+Email: Manushishah90@gmail.com
+
+Password: Mpstme@2023
+
+Role: Administrator
