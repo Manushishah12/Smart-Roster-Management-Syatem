@@ -43,11 +43,30 @@ const defaultDevOrigins = [
 
 const allowedOrigins = new Set([...configuredOrigins, ...defaultDevOrigins]);
 
+const vercelProjectSlugs = configuredOrigins
+  .map((origin) => {
+    const match = /^https:\/\/([a-z0-9-]+)\.vercel\.app$/i.exec(origin);
+    return match ? match[1].toLowerCase() : null;
+  })
+  .filter(Boolean);
+
+const isOriginAllowed = (origin) => {
+  if (!origin || configuredOrigins.length === 0) return true;
+  const normalized = origin.trim().replace(/\/+$/, "");
+  if (allowedOrigins.has(normalized)) return true;
+
+  return vercelProjectSlugs.some((slug) => {
+    const lower = normalized.toLowerCase();
+    return (
+      lower.startsWith(`https://${slug}-`) && lower.endsWith(".vercel.app")
+    );
+  });
+};
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow non-browser requests (e.g., curl, health checks) and configured origins
-      if (!origin || configuredOrigins.length === 0 || allowedOrigins.has(origin)) {
+      if (isOriginAllowed(origin)) {
         return callback(null, true);
       }
       return callback(new Error(`Origin ${origin} is not allowed by CORS.`));
